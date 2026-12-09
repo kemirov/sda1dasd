@@ -1,0 +1,42 @@
+ОТЧЁТ ПРОВЕРКИ TELEGRAM SESSION RENAT 1.13.0
+================================================
+
+ИЗМЕНЕНИЯ 1.13.0
+----------------
+[ADD] GlassButton — Canvas-кнопки с многослойной стеклянной заливкой,
+      верхним бликом, тенью, нижним 3D-bevel и неоновой подсветкой при наведении.
+[ADD] Состояния hover, pressed, disabled и keyboard activation (Space/Enter).
+[ADD] Неоновый курсорный trail на Windows через отдельный прозрачный overlay.
+[SAFE] Overlay использует WS_EX_LAYERED + WS_EX_TRANSPARENT + WS_EX_NOACTIVATE;
+       если click-through нельзя установить, эффект отключается, не блокируя клики.
+[ADD] Переключатель «Неоновый след» в Настройки → Внешний вид; значение сохраняется.
+[ADD] Trail автоматически затухает примерно за 0,42 секунды, скрывается при
+      потере фокуса приложения и при сворачивании окна.
+[FIX] Все стандартные кнопки приложения переведены на GlassButton с сохранением
+      pack/grid, команд, динамического текста и enabled/disabled состояния.
+[BUILD] Workflow compile-check включает neon_effects.py и tests/test_neon_effects.py.
+
+ПРОВЕРКИ В ЭТОМ ОКРУЖЕНИИ
+-------------------------
+[PASS] Python compile-check для app.py, neon_effects.py и тестовых модулей.
+[PASS] 73 unit tests завершились успешно.
+[PASS] GUI smoke-test под Xvfb: 44 стеклянные кнопки созданы.
+[PASS] GUI smoke-test: GlassButton.invoke() вызывает команду.
+[PASS] GUI smoke-test: переключатель курсорного следа присутствует в настройках.
+[PASS] GUI smoke-test: окно остаётся отзывчивым при переключении страниц.
+[PASS] Создан предпросмотр главного окна 1920x1080.
+
+НЕ ПРОВЕРЕНО
+------------
+[NOT RUN] Нативная прозрачность Toplevel и Win32 click-through на Windows.
+[NOT RUN] Визуальный trail на реальном Windows-десктопе и разных масштабах DPI.
+[NOT RUN] Сборка PyInstaller под Windows.
+[NOT RUN] Реальные подключения к Telegram и прокси пользователя.
+
+ОГРАНИЧЕНИЯ ВИЗУАЛА
+-------------------
+Tkinter не поддерживает настоящую альфа-прозрачность для отдельной кнопки.
+Поэтому GlassButton создаёт glassmorphism-вид многослойной заливкой, бликами,
+bevel и свечением; это не настоящая прозрачность содержимого под каждой кнопкой.
+Cursor trail реализован отдельным Windows overlay с transparent color key.
+На Linux/macOS он отключён, поскольку click-through поведение отличается.

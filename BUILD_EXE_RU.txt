@@ -1,0 +1,40 @@
+СБОРКА TELEGRAM SESSION RENAT 1.13.0 ДЛЯ WINDOWS
+================================================
+
+1. Распакуй ZIP-архив.
+2. В своём Private GitHub-репозитории замени старые исходники содержимым проекта.
+3. Убедись, что папки .github/workflows, assets, data, tests и файлы
+   app.py, neon_effects.py, proxy_manager.py, registration.py, export_manager.py загружены в корень.
+4. НЕ загружай .session, backups, logs, new_sessions, old_sessions и
+   session_renat_settings.json.
+5. Нажми Commit changes.
+6. Открой Actions и дождись успешного workflow.
+7. Открой успешный запуск и скачай artifact Telegram-Session-Renat-Windows-x64.
+8. Распакуй артефакт и запусти TelegramSessionRenat.exe.
+
+ЛОКАЛЬНАЯ ПРОВЕРКА
+------------------
+python -m py_compile app.py neon_effects.py registration.py proxy_manager.py export_manager.py
+python -m unittest discover -s tests -v
+
+ИЗМЕНЕНИЯ 1.12.2
+----------------
+Страница прокси прокручивается, кнопка «Новый профиль» переводит к форме.
+После заполнения полей нажми «Сохранить профиль» под формой.
+При «Без прокси» Renat использует системную сеть Windows/VPN.
+Кнопка «Проверить системную сеть Windows / VPN» проверяет прямое соединение
+Telethon без прокси. Эта проверка не использует пользовательский .session.
+Проверка сессий выполняется максимум по три одновременно.
+
+БЕЗОПАСНОСТЬ
+------------
+Никогда не публикуй .session, резервные копии, API HASH, коды входа, пароль 2FA,
+пароли прокси или session_renat_settings.json.
+
+ВИЗУАЛЬНЫЕ ЭФФЕКТЫ 1.13.0
+-------------------------
+Стеклянные 3D-кнопки рисуются модулем neon_effects.py; он автоматически
+попадает в EXE как импортируемый модуль. Неоновый курсорный след использует
+прозрачный click-through overlay Windows и выключается, если такой режим
+невозможно безопасно настроить. Для тестирования click-through нужен Windows;
+Linux GUI smoke-test проверяет только вид кнопок и навигацию.

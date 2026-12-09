@@ -1,0 +1,19 @@
+Third-party data and attribution
+================================
+
+File: telegram_id_anchors.json
+Project: Jobians/telegram-id-age
+Source URL: https://github.com/Jobians/telegram-id-age
+Dataset URL: https://github.com/Jobians/telegram-id-age/blob/main/dataset.json
+License: MIT License (as declared in the upstream package.json and README)
+Copyright: (c) 2025 JOBIANSTECHIE
+
+The reference points are copied from the upstream dataset.json. The upstream
+project describes its dates as estimates derived from Telegram user IDs.
+This data is included for local, approximate estimation only.
+
+Telegram does not publish an authoritative creation timestamp in a user's
+numeric ID. The dataset is not an official Telegram dataset. The program must
+never present an interpolated result as a verified registration date.
+
+Upstream repository: https://github.com/Jobians/telegram-id-age
