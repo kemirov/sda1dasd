@@ -2638,7 +2638,7 @@ class RenatApp:
         self._log(f"Автозамена 24 ч включена для {selected[0].name} (Telegram ID {record.get('account_id', '—')}).")
         self.refresh_files()
         self.status_var.set(f"Автозамена включена для {selected[0].name}")
-
+        self.root.after(100, self._maybe_start_due_rotations)
     def disable_rotation_selected(self) -> None:
         selected = self._selected_paths()
         if len(selected) != 1:
